@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAFIQ AI</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div class="title-bar">
+    <div class="title-bar-left">
+      <div class="window-dot"></div>
+      <span class="app-name">RAFIQ AI</span>
+    </div>
+    <div class="title-bar-controls">
+      <button class="tb-btn minimize" title="Minimize">−</button>
+      <button class="tb-btn maximize" title="Maximize">□</button>
+      <button class="tb-btn close" title="Close">×</button>
+    </div>
+  </div>
+
+  <!-- Main Device Container -->
+  <div class="device-container">
+    <!-- Top Speaker Grill -->
+    <div class="speaker-grill">
+      <div class="grill-pattern"></div>
+    </div>
+
+    <!-- LED Ring -->
+    <div class="led-ring" id="ledRing">
+      <div class="led-glow"></div>
+    </div>
+
+    <!-- Screen Area -->
+    <div class="screen-frame">
+      <div class="screen-content" id="screenContent">
+        
+        <!-- Brand Header -->
+        <div class="brand-header">
+          <h1 class="brand-name">RAFIQ <span class="ai-badge">AI</span></h1>
+        </div>
+
+        <!-- Emoji Avatar Container -->
+        <div class="avatar-container" id="avatarContainer">
+          <div class="avatar-glow" id="avatarGlow"></div>
+          <div class="avatar-ring" id="avatarRing"></div>
+          <div class="avatar-emoji" id="avatarEmoji">
+            <!-- Default: Smiling face -->
+            <svg viewBox="0 0 100 100" class="emoji-svg" id="emojiSvg">
+              <defs>
+                <radialGradient id="faceGrad" cx="50%" cy="40%" r="50%">
+                  <stop offset="0%" stop-color="#4FC3F7"/>
+                  <stop offset="100%" stop-color="#0288D1"/>
+                </radialGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <circle cx="50" cy="50" r="45" fill="url(#faceGrad)" filter="url(#glow)"/>
+              <circle cx="35" cy="42" r="5" fill="white" opacity="0.9"/>
+              <circle cx="65" cy="42" r="5" fill="white" opacity="0.9"/>
+              <path d="M 30 60 Q 50 75 70 60" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Status Text -->
+        <div class="status-text" id="statusText">How can I assist you today?</div>
+
+        <!-- Voice Waveform (Hidden by default) -->
+        <div class="waveform-container" id="waveformContainer">
+          <div class="waveform">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Microphone Button -->
+        <div class="mic-container">
+          <button class="mic-button" id="micButton" aria-label="Start listening">
+            <div class="mic-ripple" id="micRipple"></div>
+            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Response Text Area -->
+        <div class="response-area" id="responseArea">
+          <p class="response-text" id="responseText"></p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Indicator Light -->
+    <div class="bottom-light" id="bottomLight"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "rafiq-ai",
+  "version": "1.0.0",
+  "description": "RAFIQ AI - Voice Assistant with Offline Speech Recognition",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/download-whisper.js"
+  },
+  "dependencies": {
+    "node-whisper": "^1.0.0",
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}
